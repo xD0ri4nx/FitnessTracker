@@ -1,0 +1,54 @@
+@model FitnessTracker.Models.Exercise
+@{
+    ViewData["Title"] = "Edit Exercise";
+}
+
+<div class="container mt-4">
+    <h2>Edit Exercise</h2>
+
+    <div class="row">
+        <div class="col-md-8">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <input type="hidden" asp-for="ExerciseId" />
+
+                <div class="form-group mb-3">
+                    <label asp-for="ExerciseName" class="control-label">Exercise Name</label>
+                    <input asp-for="ExerciseName" class="form-control" />
+                    <span asp-validation-for="ExerciseName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="ExerciseDescription" class="control-label">Description</label>
+                    <textarea asp-for="ExerciseDescription" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="ExerciseDescription" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Equipment" class="control-label">Required Equipment</label>
+                    <input asp-for="Equipment" class="form-control" />
+                    <span asp-validation-for="Equipment" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Video" class="control-label">Video URL (optional)</label>
+                    <input asp-for="Video" class="form-control" />
+                    <span asp-validation-for="Video" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Save
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Back to List
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+} 

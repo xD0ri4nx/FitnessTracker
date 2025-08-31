@@ -1,0 +1,92 @@
+﻿@model FitnessTracker.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "User Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3><i class="fa fa-user"></i> User Details</h3>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">
+                            User Name
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.UserName)
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Email
+                        </dt>
+                        <dd class="col-sm-8">
+                            <i class="fa fa-envelope mr-2"></i> @Html.DisplayFor(model => model.Email)
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Phone Number
+                        </dt>
+                        <dd class="col-sm-8">
+                            <i class="fa fa-phone mr-2"></i> @Html.DisplayFor(model => model.PhoneNumber)
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Email Confirmed
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.EmailConfirmed)
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Phone Number Confirmed
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.PhoneNumberConfirmed)
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Two Factor Enabled
+                        </dt>
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.TwoFactorEnabled)
+                        </dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-light text-center">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning mr-2">
+                        <i class="fa fa-edit"></i> Edit
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            font-weight: 600;
+        }
+
+        dt {
+            font-weight: 600;
+        }
+
+        dd {
+            margin-bottom: 1rem;
+        }
+    </style>
+}

@@ -1,0 +1,59 @@
+@model FitnessTracker.Models.ViewModels.WorkoutViewModel
+
+@{
+    ViewData["Title"] = "Workout Details";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Workout Details</h2>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">Workout Name</dt>
+                        <dd class="col-sm-9">@Model.WorkoutName</dd>
+
+                        <dt class="col-sm-3">Description</dt>
+                        <dd class="col-sm-9">@Model.WorkoutDescription</dd>
+
+                        <dt class="col-sm-3">Duration</dt>
+                        <dd class="col-sm-9">@Model.Duration minutes</dd>
+
+                        <dt class="col-sm-3">Calories Burned</dt>
+                        <dd class="col-sm-9">@Model.CaloriesBurned</dd>
+
+                        <dt class="col-sm-3">Weight</dt>
+                        <dd class="col-sm-9">@Model.ExerciseWeight kg</dd>
+
+                        <dt class="col-sm-3">Exercise</dt>
+                        <dd class="col-sm-9">@Model.ExerciseName</dd>
+
+                        <dt class="col-sm-3">Sets</dt>
+                        <dd class="col-sm-9">@Model.Sets</dd>
+
+                        <dt class="col-sm-3">Reps</dt>
+                        <dd class="col-sm-9">@Model.Reps</dd>
+
+                        @if (!string.IsNullOrEmpty(Model.Video))
+                        {
+                            <dt class="col-sm-3">Video</dt>
+                            <dd class="col-sm-9">
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="@Model.Video" title="@Model.ExerciseName" allowfullscreen></iframe>
+                                </div>
+                            </dd>
+                        }
+                    </dl>
+
+                    <div class="mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+                        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

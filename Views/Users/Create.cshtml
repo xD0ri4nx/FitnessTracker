@@ -1,0 +1,89 @@
+﻿@model FitnessTracker.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Create User";
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<main>
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fa fa-user-plus"></i> Create New User</h3>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="Create">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                            <div class="form-group">
+                                <label asp-for="UserName" class="control-label">User Name</label>
+                                <input asp-for="UserName" class="form-control" placeholder="Enter user name" />
+                                <span asp-validation-for="UserName" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label asp-for="Email" class="control-label">Email</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                                        </div>
+                                        <input asp-for="Email" class="form-control" placeholder="Enter email address" type="email" />
+                                    </div>
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label asp-for="PhoneNumber" class="control-label">Phone Number</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="fa fa-phone"></i></span>
+                                        </div>
+                                        <input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number" />
+                                    </div>
+                                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="PasswordHash" class="control-label">Password</label>
+                                <input asp-for="PasswordHash" class="form-control" type="password" placeholder="Enter password" />
+                                <span asp-validation-for="PasswordHash" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">
+                                    <i class="fa fa-save"></i> Create
+                                </button>
+                                <a asp-action="Index" class="btn-secondary">
+                                    <i class="fa fa-arrow-left"></i> Back to List
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            font-weight: 600;
+        }
+    </style>
+}

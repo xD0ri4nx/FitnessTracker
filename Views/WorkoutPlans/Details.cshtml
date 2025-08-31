@@ -1,0 +1,80 @@
+@model FitnessTracker.Models.WorkoutPlan
+
+@{
+    ViewData["Title"] = "Workout Plan Details";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <h1>@Model.Name</h1>
+            <div class="mb-3">
+                <span class="badge bg-primary me-2">@Model.Category</span>
+                <span class="badge bg-info me-2">@Model.Difficulty</span>
+                @if (Model.Duration.HasValue)
+                {
+                    <span class="badge bg-secondary">@Model.Duration minutes</span>
+                }
+                @if (Model.UserId == null)
+                {
+                    <span class="badge bg-success">Public Plan</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning">Private Plan</span>
+                }
+            </div>
+            <p class="lead">@Model.Description</p>
+        </div>
+        <div class="col-md-4">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded" />
+            }
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <h2>Exercises</h2>
+        <div class="row">
+            @foreach (var workoutExercise in Model.WorkoutExercises)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@workoutExercise.Exercise?.ExerciseName</h5>
+                            <p class="card-text">@workoutExercise.Exercise?.ExerciseDescription</p>
+                            <div class="mb-2">
+                                <strong>Equipment:</strong> @workoutExercise.Exercise.Equipment
+                            </div>
+                            @if (!string.IsNullOrEmpty(workoutExercise.Exercise.Video))
+                            {
+                                <div class="ratio ratio-16x9 mb-3">
+                                    <iframe src="@workoutExercise.Exercise.Video" 
+                                            title="@workoutExercise.Exercise?.ExerciseName" 
+                                            allowfullscreen></iframe>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        @if (Model.UserId == null && User.IsInRole("Admin"))
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+        }
+        @if (Model.UserId == null && !User.IsInRole("Admin"))
+        {
+            <form asp-action="Select" asp-route-id="@Model.Id" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-success">Select This Plan</button>
+            </form>
+        }
+    </div>
+</div> 

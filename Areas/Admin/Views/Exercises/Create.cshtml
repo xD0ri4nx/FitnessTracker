@@ -1,0 +1,124 @@
+@model FitnessTracker.Models.Exercise
+
+@{
+    ViewData["Title"] = "Create Exercise";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main>
+    <div class="container">
+        <div class="page-header">
+            <h2>Create Exercise</h2>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="ExerciseName" class="control-label">Exercise Name</label>
+                        <input asp-for="ExerciseName" class="form-control" placeholder="Enter exercise name" maxlength="100" required />
+                        <span asp-validation-for="ExerciseName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ExerciseDescription" class="control-label">Description</label>
+                        <textarea asp-for="ExerciseDescription" class="form-control" placeholder="Enter description" maxlength="500"></textarea>
+                        <span asp-validation-for="ExerciseDescription" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Equipment" class="control-label">Equipment</label>
+                        <input asp-for="Equipment" class="form-control" placeholder="Enter equipment" maxlength="200" />
+                        <span asp-validation-for="Equipment" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Video" class="control-label">Video URL (optional)</label>
+                        <input asp-for="Video" class="form-control" type="url" placeholder="Enter video URL (e.g., https://example.com/video.mp4)" />
+                        <span asp-validation-for="Video" class="text-danger"></span>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn-primary">
+                            <i class="fa fa-plus"></i> Create
+                        </button>
+                        <a asp-action="Index" class="btn-secondary">
+                            <i class="fa fa-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 15px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            color: #ffffff;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-control {
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 0.75rem;
+        }
+
+        .form-control:focus {
+            background-color: #2a2a2a;
+            border-color: #814ce2;
+            color: #ffffff;
+            box-shadow: 0 0 0 0.2rem rgba(129, 76, 226, 0.25);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-primary {
+            background-color: #814ce2;
+            border: none;
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #6b3db3;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid #814ce2;
+            color: #814ce2;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #814ce2;
+            color: #ffffff;
+        }
+
+        .text-danger {
+            color: #e13c3c;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+} 

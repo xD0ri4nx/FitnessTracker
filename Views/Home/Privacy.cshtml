@@ -1,0 +1,90 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <h1>Admin Dashboard</h1>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">System Status</h5>
+                    <p class="card-text">@Model.SystemStatus</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Last Login</h5>
+                    <p class="card-text">@Model.LastLogin.ToString("g")</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Active Users</h5>
+                    <p class="card-text">@Model.ActiveUsers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Quick Actions</h5>
+                    <div class="btn-group" role="group">
+                        <a href="/Identity/Account/Register" class="btn btn-primary">Register New User</a>
+                        <a href="/Identity/Account/Manage" class="btn btn-secondary">Manage Users</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Exercise Management</h5>
+                    <p class="card-text">Add, edit, or remove exercises from the system.</p>
+                    <a asp-controller="Exercises" asp-action="Create" class="btn-primary">
+                        <i class="fa fa-plus"></i> Add New Exercise
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 15px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            color: #ffffff;
+        }
+
+        .btn-primary {
+            background-color: #814ce2;
+            border: none;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #6b3db3;
+            color: #ffffff;
+        }
+    </style>
+}

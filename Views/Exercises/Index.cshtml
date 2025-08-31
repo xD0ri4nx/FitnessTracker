@@ -1,0 +1,133 @@
+﻿@model IEnumerable<FitnessTracker.Models.Exercise>
+
+@{
+    ViewData["Title"] = "Exercises";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main>
+    <div class="container">
+        <div class="page-header">
+            <h2>Exercises Management</h2>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <div class="section-header">
+                    <a asp-action="Create" class="btn-primary">
+                        <i class="fa fa-plus"></i> Create New
+                    </a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.First().ExerciseName)</th>
+                                <th>@Html.DisplayNameFor(model => model.First().ExerciseDescription)</th>
+                                <th>@Html.DisplayNameFor(model => model.First().Equipment)</th>
+                                <th>@Html.DisplayNameFor(model => model.First().Video)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@Html.DisplayFor(modelItem => item.ExerciseName)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ExerciseDescription)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Equipment)</td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(item.Video))
+                                        {
+                                            <a href="@item.Video" target="_blank" title="@item.Video">View Video</a>
+                                        }
+                                        else
+                                        {
+                                            <span>-</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <a asp-action="Edit" asp-route-id="@item.ExerciseId" class="btn-secondary">
+                                                <i class="fa fa-edit"></i> Edit
+                                            </a>
+                                            <a asp-action="Details" asp-route-id="@item.ExerciseId" class="btn-secondary">
+                                                <i class="fa fa-info-circle"></i> Details
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.ExerciseId" class="btn-secondary delete-btn">
+                                                <i class="fa fa-trash"></i> Delete
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+@section Styles {
+    <style>
+        /* Dark theme styles */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .page-header h2 {
+            color: #ffffff;
+        }
+
+        /* Button Group */
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Override btn-secondary to ensure purple accents */
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid #814ce2;
+            color: #814ce2;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+            .btn-secondary:hover {
+                background-color: #814ce2;
+                color: #ffffff;
+            }
+
+            .btn-secondary.delete-btn {
+                border-color: #e13c3c;
+                color: #e13c3c;
+            }
+
+                .btn-secondary.delete-btn:hover {
+                    background-color: #e13c3c;
+                    color: #ffffff;
+                }
+
+        .card {
+            border-radius: 15px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+        }
+
+        .table {
+            color: #ffffff;
+        }
+
+            .table th,
+            .table td {
+                border-color: #333;
+            }
+    </style>
+}

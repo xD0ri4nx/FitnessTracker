@@ -1,0 +1,266 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Welcome Back, <span class="user-name">@ViewBag.UserName</span></h2>
+            <p>Ready to crush your fitness goals today?</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">Start Today's Workout</button>
+                @if (ViewBag.IsAdmin)
+                {
+                    <a asp-area="Admin" asp-controller="Exercises" asp-action="Create" class="btn-secondary">
+                        <i class="fas fa-plus"></i> Add New Exercise
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="stats-summary">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                <div class="stat-info">
+                    <h3>@ViewBag.CaloriesBurned</h3>
+                    <p>Calories Burned</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-dumbbell"></i></div>
+                <div class="stat-info">
+                    <h3>@ViewBag.WorkoutsThisWeek</h3>
+                    <p>Workouts This Week</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                <div class="stat-info">
+                    <h3>@ViewBag.GoalProgress%</h3>
+                    <p>Goal Progress</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="workout-plans">
+        <div class="section-header">
+            <h2>Workout Plans</h2>
+            <a href="#" class="view-all">View All</a>
+        </div>
+        <div class="plan-cards">
+            @if (Model?.WorkoutPlans != null)
+            {
+                @foreach (var plan in Model.WorkoutPlans)
+                {
+                    <div class="plan-card">
+                        <a href="@Url.Action("Details", "WorkoutPlans", new { id = plan.Id })" class="plan-link">
+                            <div class="plan-img">
+                                <img src="@plan.ImageUrl" alt="@plan.Name">
+                                <span class="plan-category">@plan.Category</span>
+                            </div>
+                            <div class="plan-details">
+                                <h3>@plan.Name</h3>
+                                <p>@plan.Description</p>
+                                <div class="plan-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: @(plan.Progress)%"></div>
+                                    </div>
+                                    <span>@plan.Progress% Complete</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            }
+        </div>
+    </section>
+
+    <section class="upcoming-section">
+        <div class="section-header">
+            <h2>Upcoming Activities</h2>
+            <a href="#" class="view-all">View All</a>
+        </div>
+        <div class="upcoming-activities">
+            <div class="activity-card">
+                <div class="activity-time">
+                    <h3>MON</h3>
+                    <p>10:00 AM</p>
+                </div>
+                <div class="activity-details">
+                    <h3>Upper Body Workout</h3>
+                    <p>30 minutes · Personal Trainer: Mike</p>
+                </div>
+                <button class="btn-secondary">Reschedule</button>
+            </div>
+            <div class="activity-card">
+                <div class="activity-time">
+                    <h3>WED</h3>
+                    <p>6:30 PM</p>
+                </div>
+                <div class="activity-details">
+                    <h3>Spin Class</h3>
+                    <p>45 minutes · Group Session</p>
+                </div>
+                <button class="btn-secondary">Reschedule</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="community-section">
+        <div class="section-header">
+            <h2>Community Challenges</h2>
+            <a href="#" class="view-all">View All</a>
+        </div>
+        <div class="challenge-cards">
+            <div class="challenge-card">
+                <div class="challenge-img">
+                    <img src="~/poze_nebune/walking.jpg" alt="10K Steps Challenge">
+                </div>
+                <div class="challenge-details">
+                    <h3>10K Steps Daily</h3>
+                    <p>124 participants</p>
+                    <button class="btn-join">Join Challenge</button>
+                </div>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-img">
+                    <img src="~/poze_nebune/pushup.jpg" alt="30-Day Push-up Challenge">
+                </div>
+                <div class="challenge-details">
+                    <h3>30-Day Push-up Challenge</h3>
+                    <p>87 participants</p>
+                    <button class="btn-join">Join Challenge</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Styles {
+    <style>
+        .hero {
+            padding: 2rem;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+            border-radius: 1rem;
+            margin: 1rem;
+        }
+
+        .hero-content {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 1rem 1rem;
+        }
+
+        .plan-cards, .upcoming-activities, .challenge-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            padding: 0 1rem;
+        }
+
+        .plan-card, .activity-card, .challenge-card {
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .plan-img, .challenge-img {
+            position: relative;
+            height: 200px;
+        }
+
+        .plan-img img, .challenge-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .plan-category {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .plan-details, .activity-details, .challenge-details {
+            padding: 1rem;
+        }
+
+        .progress-bar {
+            background: #e5e7eb;
+            height: 0.5rem;
+            border-radius: 0.25rem;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress {
+            background: #4f46e5;
+            height: 100%;
+        }
+
+        .btn-primary, .btn-join {
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-join {
+            background: #10b981;
+            color: white;
+            width: 100%;
+        }
+    </style>
+}

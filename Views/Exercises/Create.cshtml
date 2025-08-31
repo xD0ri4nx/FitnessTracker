@@ -1,0 +1,110 @@
+﻿@model FitnessTracker.Models.Exercise
+
+@{
+    ViewData["Title"] = "Create Exercise";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main>
+    <div class="container">
+        <div class="page-header">
+            <h2>Create Exercise</h2>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="ExerciseName" class="control-label">Exercise Name</label>
+                        <input asp-for="ExerciseName" class="form-control" placeholder="Enter exercise name" />
+                        <span asp-validation-for="ExerciseName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ExerciseDescription" class="control-label">Description</label>
+                        <textarea asp-for="ExerciseDescription" class="form-control" placeholder="Enter description"></textarea>
+                        <span asp-validation-for="ExerciseDescription" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Equipment" class="control-label">Equipment</label>
+                        <input asp-for="Equipment" class="form-control" placeholder="Enter equipment" />
+                        <span asp-validation-for="Equipment" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Video" class="control-label">Video URL</label>
+                        <input asp-for="Video" class="form-control" type="url" placeholder="Enter video URL (e.g., https://example.com/video.mp4)" />
+                        <span asp-validation-for="Video" class="text-danger"></span>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn-secondary">
+                            <i class="fa fa-plus"></i> Create
+                        </button>
+                        <a asp-action="Index" class="btn-secondary">
+                            <i class="fa fa-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+@section Styles {
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .page-header h2 {
+            color: #ffffff;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid #814ce2;
+            color: #814ce2;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+            .btn-secondary:hover {
+                background-color: #814ce2;
+                color: #ffffff;
+            }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-control {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            color: #ffffff;
+            border-radius: 4px;
+            padding: 0.5rem;
+        }
+
+            .form-control:focus {
+                border-color: #814ce2;
+                box-shadow: 0 0 5px rgba(129, 76, 226, 0.5);
+            }
+
+        .text-danger {
+            color: #e13c3c !important;
+        }
+    </style>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

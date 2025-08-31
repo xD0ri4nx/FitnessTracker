@@ -1,0 +1,84 @@
+@model FitnessTracker.Models.ContactMessage
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="container mt-4">
+    <h2>Contact Us</h2>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-controller="Contact" asp-action="Submit" method="post" id="contactForm">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                
+                <div class="form-group mb-3">
+                    <label asp-for="Name" class="control-label">Name</label>
+                    <input asp-for="Name" class="form-control" required />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Email" class="control-label">Email</label>
+                    <input asp-for="Email" class="form-control" type="email" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Subject" class="control-label">Subject</label>
+                    <input asp-for="Subject" class="form-control" required />
+                    <span asp-validation-for="Subject" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Message" class="control-label">Message</label>
+                    <textarea asp-for="Message" class="form-control" rows="5" required></textarea>
+                    <span asp-validation-for="Message" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" id="submitButton">
+                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="col-md-6">
+            <h3>Other Ways to Reach Us</h3>
+            <p><i class="fas fa-envelope me-2"></i>Email: support@fitnesstracker.com</p>
+            <p><i class="fas fa-phone me-2"></i>Phone: (555) 123-4567</p>
+            <p><i class="fas fa-map-marker-alt me-2"></i>Address: 123 Fitness Street, Workout City, FC 12345</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        $(document).ready(function() {
+            var form = $('#contactForm');
+            
+            form.on('submit', function(e) {
+                var submitButton = $('#submitButton');
+                submitButton.prop('disabled', true);
+                submitButton.html('<i class="fas fa-spinner fa-spin me-2"></i>Sending...');
+                
+                // Log form data for debugging
+                var formData = new FormData(this);
+                for (var pair of formData.entries()) {
+                    console.log(pair[0] + ': ' + pair[1]);
+                }
+            });
+        });
+    </script>
+} 

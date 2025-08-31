@@ -1,0 +1,174 @@
+@model IEnumerable<FitnessTracker.Models.Exercise>
+
+@{
+    ViewData["Title"] = "Exercises";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main>
+    <div class="container">
+        <div class="page-header">
+            <h2>Exercises Management</h2>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <div class="card">
+            <div class="card-body">
+                <div class="section-header">
+                    <a asp-action="Create" class="btn-primary">
+                        <i class="fa fa-plus"></i> Create New
+                    </a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.First().ExerciseName)</th>
+                                <th>@Html.DisplayNameFor(model => model.First().ExerciseDescription)</th>
+                                <th>@Html.DisplayNameFor(model => model.First().Equipment)</th>
+                                <th>@Html.DisplayNameFor(model => model.First().Video)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@Html.DisplayFor(modelItem => item.ExerciseName)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.ExerciseDescription)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Equipment)</td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(item.Video))
+                                        {
+                                            <a href="@item.Video" target="_blank" title="@item.Video">View Video</a>
+                                        }
+                                        else
+                                        {
+                                            <span>-</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <a asp-action="Edit" asp-route-id="@item.ExerciseId" class="btn-secondary">
+                                                <i class="fa fa-edit"></i> Edit
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.ExerciseId" class="btn-secondary delete-btn">
+                                                <i class="fa fa-trash"></i> Delete
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 15px;
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            color: #ffffff;
+        }
+
+        .table {
+            color: #ffffff;
+        }
+
+        .table th,
+        .table td {
+            border-color: #333;
+            padding: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: #814ce2;
+            border: none;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #6b3db3;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid #814ce2;
+            color: #814ce2;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #814ce2;
+            color: #ffffff;
+        }
+
+        .btn-secondary.delete-btn {
+            border-color: #e13c3c;
+            color: #e13c3c;
+        }
+
+        .btn-secondary.delete-btn:hover {
+            background-color: #e13c3c;
+            color: #ffffff;
+        }
+
+        .section-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-success {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #10b981;
+        }
+
+        .alert-danger {
+            background-color: rgba(225, 60, 60, 0.1);
+            border: 1px solid #e13c3c;
+            color: #e13c3c;
+        }
+
+        .alert i {
+            font-size: 1.25rem;
+        }
+    </style>
+} 

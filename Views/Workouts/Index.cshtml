@@ -1,0 +1,72 @@
+@model IEnumerable<FitnessTracker.Models.ViewModels.WorkoutViewModel>
+
+@{
+    ViewData["Title"] = "Workouts";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>My Workouts</h1>
+        <a asp-action="Create" class="btn btn-primary">Create New Workout</a>
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.WorkoutName</h5>
+                        <p class="card-text">@item.WorkoutDescription</p>
+                        
+                        <div class="mb-2">
+                            <strong>Duration:</strong> @item.Duration minutes
+                        </div>
+                        
+                        <div class="mb-2">
+                            <strong>Exercise:</strong> @item.ExerciseName
+                        </div>
+                        <div class="mb-2">
+                            <strong>Sets:</strong> @item.Sets
+                        </div>
+                        <div class="mb-2">
+                            <strong>Reps:</strong> @item.Reps
+                        </div>
+                        
+                        @if (item.ExerciseWeight > 0)
+                        {
+                            <div class="mb-2">
+                                <strong>Weight:</strong> @item.ExerciseWeight kg
+                            </div>
+                        }
+                        
+                        <div class="mt-3">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary">Edit</a>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info">Details</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> You haven't logged any workouts yet. Start by creating your first workout!
+        </div>
+    }
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+} 

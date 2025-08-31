@@ -1,0 +1,72 @@
+﻿@model FitnessTracker.Models.Exercise
+
+@{
+    ViewData["Title"] = "Exercise Details";
+}
+
+<main>
+    <div class="container">
+        <div class="page-header">
+            <h2>Exercise Details</h2>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ExerciseName)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.ExerciseName)</dd>
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ExerciseDescription)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.ExerciseDescription)</dd>
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Equipment)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Equipment)</dd>
+                </dl>
+                <div class="btn-group">
+                    <a asp-action="Edit" asp-route-id="@Model.ExerciseId" class="btn-secondary">
+                        <i class="fa fa-edit"></i> Edit
+                    </a>
+                    <a asp-action="Index" class="btn-secondary">
+                        <i class="fa fa-arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+@section Styles {
+    <style>
+        /* Minimal fallback styles */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .page-header h2 {
+            color: #ffffff;
+        }
+
+        /* Button Group */
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Override btn-secondary to ensure purple accents */
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid #814ce2;
+            color: #814ce2;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+            .btn-secondary:hover {
+                background-color: #814ce2;
+                color: #ffffff;
+            }
+    </style>
+}

@@ -1,0 +1,122 @@
+@model IEnumerable<FitnessTracker.Models.UserFoodLog>
+
+@{
+    ViewData["Title"] = "Daily Nutrition";
+    var dailyTotals = ViewBag.DailyTotals;
+    var foods = ViewBag.Foods as List<FitnessTracker.Models.Food>;
+}
+
+<style>
+    #foodId {
+        background-color: #000000;
+        color: white;
+    }
+    #foodId option {
+        background-color: #000000;
+        color: white;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Daily Nutrition Tracker</h2>
+        <a asp-controller="Recipes" asp-action="Index" class="btn btn-primary">
+            <i class="fas fa-utensils"></i> View Recipes
+        </a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Add Food to Today's Log</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="AddFoodLog" method="post">
+                        <div class="form-group mb-3">
+                            <label for="foodId">Select Food</label>
+                            <select class="form-control" id="foodId" name="foodId" required>
+                                <option value="">Choose a food...</option>
+                                @foreach (var food in foods)
+                                {
+                                    <option value="@food.Id">@food.Name (@food.ServingSize)</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="quantity">Quantity</label>
+                            <input type="number" step="0.1" class="form-control" id="quantity" name="quantity" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add to Log</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Today's Totals</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <h5>Calories</h5>
+                            <p class="h3">@dailyTotals.Item1.ToString("N0")</p>
+                        </div>
+                        <div class="col-6">
+                            <h5>Protein</h5>
+                            <p class="h3">@dailyTotals.Item2.ToString("N1")g</p>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <h5>Carbs</h5>
+                            <p class="h3">@dailyTotals.Item3.ToString("N1")g</p>
+                        </div>
+                        <div class="col-6">
+                            <h5>Fats</h5>
+                            <p class="h3">@dailyTotals.Item4.ToString("N1")g</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3>Today's Food Log</h3>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Food</th>
+                    <th>Quantity</th>
+                    <th>Calories</th>
+                    <th>Protein (g)</th>
+                    <th>Carbs (g)</th>
+                    <th>Fats (g)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in Model)
+                {
+                    <tr>
+                        <td>@log.Food.Name</td>
+                        <td>@log.Quantity</td>
+                        <td>@(log.Food.Calories * log.Quantity)</td>
+                        <td>@(log.Food.Protein * log.Quantity)</td>
+                        <td>@(log.Food.Carbs * log.Quantity)</td>
+                        <td>@(log.Food.Fats * log.Quantity)</td>
+                        <td>
+                            <form asp-action="DeleteFoodLog" method="post" style="display: inline;">
+                                <input type="hidden" name="id" value="@log.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div> 
